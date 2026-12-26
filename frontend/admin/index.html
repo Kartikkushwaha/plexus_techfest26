@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex"><title>Admin | techFEST'26 Certificates</title>
+  <link rel="icon" href="../assets/logo.webp">
+  <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/admin.css">
+</head>
+<body>
+  <main id="loginView"><div class="box"><div class="intro"><h1>Coordinator login</h1></div>
+    <form class="panel" id="login"><div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password"></div>
+      <div id="loginMsg" class="msg bad" role="alert" hidden></div><button class="btn">Log in</button></form></div></main>
+
+  <div id="app" hidden>
+    <header><h1>techFEST'26 certificates</h1><nav><a href="../" target="_blank">Open website</a><button id="logout" class="small">Log out</button></nav></header>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="template">Template</button>
+      <button role="tab" data-tab="participants">Participants <b id="nParticipants"></b></button>
+      <button role="tab" data-tab="requests">Access requests <b id="nRequests"></b></button>
+      <button role="tab" data-tab="downloads">Downloads <b id="nDownloads"></b></button>
+      <button role="tab" data-tab="thanks">Thank you <b id="nThanks"></b></button>
+    </div>
+
+    <section data-view="template" class="split">
+      <div>
+        <h2>Certificate template</h2>
+        <p>Upload a JPG or PNG with the title and text area empty. The website writes all the text. Best size: 3508 × 2480 px.</p>
+        <label for="tplEvent">Use this template for</label><select id="tplEvent"></select>
+        <label for="tplFile">Template image</label><input type="file" id="tplFile" accept="image/png,image/jpeg">
+        <ul id="tplList"></ul>
+        <h2>Check with sample details</h2>
+        <label for="pName">Name</label><input id="pName" value="Mohammad Aman">
+        <label for="pCollege">College</label><input id="pCollege" value="Sant Longowal Institute of Engineering and Technology, Longowal, Punjab">
+        <label for="pEvent">Event</label><input id="pEvent" value="Quiz Nova">
+        <button id="pPdf" class="small">Open as PDF</button>
+      </div>
+      <img id="pImg" alt="Certificate preview">
+    </section>
+
+    <section data-view="participants" hidden>
+      <div class="cards">
+        <div><h2>Import lists</h2><p>Choose one or more .xlsx or .csv files. Each phone number is kept once per event.</p>
+          <label for="impEvent">Event name (only if the file has no Event column)</label><input id="impEvent">
+          <label for="impFile">Files</label><input type="file" id="impFile" accept=".xlsx,.csv" multiple><ul id="impOut"></ul></div>
+        <form id="addForm"><h2>Add or update one person</h2><div class="grid" id="addFields"></div><button class="small main">Save person</button></form>
+      </div>
+      <div class="list" data-list="participants"></div>
+    </section>
+    <section data-view="requests" hidden><h2>People who could not download after 3 tries</h2>
+      <p>Check their details, correct them if needed and give access. They can then download with exactly the name, phone and event you save.</p>
+      <div id="reqs"></div><button class="small" data-export="requests">Export Excel</button></section>
+    <section data-view="downloads" hidden><div class="list" data-list="downloads"></div></section>
+    <section data-view="thanks" hidden><div class="list" data-list="thanks"></div></section>
+    <datalist id="events"></datalist>
+  </div>
+  <div id="toast" role="status" hidden></div>
+  <script src="../assets/config.js"></script><script src="../assets/api.js"></script><script src="../assets/admin.js"></script>
+</body>
+</html>

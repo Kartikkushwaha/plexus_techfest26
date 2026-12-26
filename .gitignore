@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+.vercel/
+# participant lists hold phone numbers and emails
+*.xlsx
+*.csv

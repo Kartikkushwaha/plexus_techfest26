@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>techFEST'26 Certificates | SLIET Longowal</title>
+  <meta name="description" content="Download your techFEST'26 participation certificate.">
+  <meta name="theme-color" content="#060a1b">
+  <link rel="icon" href="assets/logo.webp">
+  <link rel="preload" href="assets/saira.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="scene" aria-hidden="true"><img id="logo" src="assets/logo.webp" alt=""><canvas id="orbit"></canvas></div>
+  <div id="page" style="display:contents">
+    <main>
+      <div class="box">
+        <div class="panel">
+        <div class="intro">
+          <h1>Download your techFEST'26 certificate</h1>
+          <p>Use the name and mobile number you registered with.</p>
+        </div>
+          <form id="form" novalidate>
+            <div class="field"><label for="name">Full name</label><input id="name" autocomplete="name" maxlength="120"></div>
+            <div class="field"><label for="email">Email</label><input id="email" type="email" inputmode="email" autocomplete="email" maxlength="200"></div>
+            <div class="field"><label for="phone">Mobile number</label>
+              <div class="tel"><span>+91</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national"></div></div>
+            <div class="field">
+              <label for="event">Event</label>
+              <select id="event">
+                <option value="">Loading events…</option>
+              </select></div>
+            <div id="msg" class="msg" role="alert" hidden></div>
+            <button id="go" class="btn">Download certificate</button>
+          </form>
+          <form id="contact" class="contact" novalidate hidden>
+            <strong>Add your college</strong>
+            <p>It is printed on your certificate, so please write the full name.</p>
+            <div class="field"><label for="college">Full college name</label><input id="college" autocomplete="organization" maxlength="250"></div>
+            <div id="contactMsg" class="msg" role="status" hidden></div>
+            <button class="btn">Send</button>
+          </form>
+        </div>
+      </div>
+    </main>
+    
+  </div>
+
+  <section id="wish" role="dialog" aria-modal="true" aria-labelledby="wishTitle" hidden>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="note">
+      <h2 id="wishTitle">Happy New Year 2027</h2>
+      <p>Dear <strong id="who">Participant</strong>,</p>
+      <p>Thank you for taking part in techFEST'26. We respectfully wish you and your family a year of good health, steady learning and well-earned success. May your ideas grow into work you are proud of.</p>
+      <p>With regards,<br>Team techFEST'26, SLIET Longowal</p>
+      <button id="thanks" class="btn">Thank you</button>
+      <button id="again" class="plain">Download the certificate again</button>
+      <footer>
+        Developed by Team Plexus, SLIET Longowal<br>
+        <small style="color:#8fb8e8">Code: Kartik Kumar</small>
+      </footer>
+    </div>
+  </section>
+  <script src="assets/config.js"></script>
+  <script src="assets/api.js"></script>
+  <script src="assets/orbit.js"></script>
+  <script src="assets/newyear.js"></script>
+  <script src="assets/main.js"></script>
+</body>
+</html>
