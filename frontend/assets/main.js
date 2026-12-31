@@ -15,7 +15,7 @@
   function busy(on, text) { go.disabled = on; go.textContent = text || "Download certificate"; }
 
   async function loadEvents(tryNo = 1) {
-    busy(true, "Connecting…");
+    busy(true, "Connecting server, it might take a few seconds.");
     try {
       const { events } = await (await api("/api/events")).json();
       eventBox.length = 1;
